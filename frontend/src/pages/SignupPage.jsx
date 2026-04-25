@@ -26,7 +26,12 @@ function SignupPage() {
       login(data);
       navigate("/dashboard", { replace: true });
     } catch (requestError) {
-      setError(requestError.response?.data?.message || "Unable to sign up. Please try again.");
+      setError(
+        requestError.response?.data?.message ||
+          (requestError.code === "ERR_NETWORK"
+            ? "Unable to reach the backend. Check VITE_API_URL on Vercel and CLIENT_URL on Render."
+            : "Unable to sign up. Please try again.")
+      );
     } finally {
       setLoading(false);
     }
@@ -107,4 +112,3 @@ function SignupPage() {
 }
 
 export default SignupPage;
-

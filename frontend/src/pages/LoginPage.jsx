@@ -28,7 +28,12 @@ function LoginPage() {
       const redirectPath = location.state?.from?.pathname || "/dashboard";
       navigate(redirectPath, { replace: true });
     } catch (requestError) {
-      setError(requestError.response?.data?.message || "Unable to log in. Please try again.");
+      setError(
+        requestError.response?.data?.message ||
+          (requestError.code === "ERR_NETWORK"
+            ? "Unable to reach the backend. Check VITE_API_URL on Vercel and CLIENT_URL on Render."
+            : "Unable to log in. Please try again.")
+      );
     } finally {
       setLoading(false);
     }
