@@ -1,0 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(245,82,141,0.18),_transparent_32%),radial-gradient(circle_at_bottom_right,_rgba(255,171,199,0.2),_transparent_30%),linear-gradient(180deg,_#fff4f7_0%,_#fff9fb_45%,_#fdf2f8_100%)] text-slate-900 transition-colors duration-300 dark:bg-[radial-gradient(circle_at_top_left,_rgba(245,82,141,0.18),_transparent_28%),radial-gradient(circle_at_bottom_right,_rgba(255,171,199,0.12),_transparent_26%),linear-gradient(180deg,_#140712_0%,_#1c0c19_45%,_#22101b_100%)] dark:text-slate-100;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+#root {
+  @apply min-h-screen;
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12vh;
+  width: 10px;
+  height: 22px;
+  border-radius: 999px;
+  opacity: 0.92;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), 118vh, 0) rotate(720deg);
+  }
+}
+
